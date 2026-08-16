@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Job Search - CareerAI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#b8c4ff",
+                        "on-background": "#191c1e",
+                        "surface-container-high": "#e6e8ea",
+                        "primary-fixed": "#dde1ff",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-container": "#eceef0",
+                        "on-surface-variant": "#444653",
+                        "inverse-on-surface": "#eff1f3",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "surface-dim": "#d8dadc",
+                        "tertiary-container": "#872d00",
+                        "on-primary-fixed": "#001453",
+                        "outline": "#757684",
+                        "inverse-surface": "#2d3133",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#00288e",
+                        "surface-bright": "#f7f9fb",
+                        "surface-container-low": "#f2f4f6",
+                        "on-secondary-container": "#006f66",
+                        "secondary-container": "#86f2e4",
+                        "on-secondary-fixed": "#00201d",
+                        "on-tertiary-fixed": "#380d00",
+                        "on-tertiary-fixed-variant": "#802a00",
+                        "on-secondary-fixed-variant": "#005049",
+                        "tertiary-fixed": "#ffdbce",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "secondary-fixed-dim": "#6bd8cb",
+                        "surface-tint": "#3755c3",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#611e00",
+                        "error-container": "#ffdad6",
+                        "secondary": "#006a61",
+                        "on-primary": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "primary-fixed-dim": "#b8c4ff",
+                        "background": "#f7f9fb",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#ffa583",
+                        "primary-container": "#1e40af",
+                        "secondary-fixed": "#89f5e7",
+                        "on-primary-fixed-variant": "#173bab",
+                        "on-primary-container": "#a8b8ff",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e0e3e5",
+                        "outline-variant": "#c4c5d5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sidebar-width": "260px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "margin-desktop": "32px",
+                        "base": "8px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="w-[260px] h-screen fixed left-0 top-0 bg-surface-container-lowest border-r border-outline-variant shadow-sm flex flex-col py-base z-20">
+<div class="px-6 py-4 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-3xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">CareerAI</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">AI Career Copilot</p>
+</div>
+</div>
+<div class="flex-1 mt-6 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+                Resume Builder
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+                Interview Prep
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-primary font-bold border-l-4 border-primary bg-primary-fixed duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="search" data-weight="fill" style="font-variation-settings: 'FILL' 1;">search</span>
+                Job Search
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+                Profile
+            </a>
+</div>
+<div class="px-4 py-4 mt-auto border-t border-outline-variant flex flex-col gap-2">
+<button class="w-full py-2 bg-secondary text-on-secondary rounded-DEFAULT font-label-md hover:bg-secondary-container hover:text-on-secondary-container transition-colors">
+                Upgrade to Pro
+            </button>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                Settings
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+                Help
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="ml-[260px] flex-1 flex flex-col h-screen overflow-hidden">
+<!-- TopNavBar equivalent integrated into page header for structural flow -->
+<header class="bg-surface-container-lowest border-b border-outline-variant px-margin-desktop py-4 flex flex-col gap-4 z-10 shrink-0">
+<div class="flex justify-between items-center">
+<h2 class="text-headline-md font-headline-md font-bold text-on-surface">Find Your Next Role</h2>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<button class="hover:text-primary transition-all"><span class="material-symbols-outlined" data-icon="notifications">notifications</span></button>
+<img class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A small, circular profile picture of a professional individual in a well-lit studio setting, wearing a modern dark blazer against a clean light background, suitable for a SaaS web application avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXRtMPE_bn6lZoiWOElMUwn09fCIXnjBql--HTQbs5CJwb4LQgYJ2vpB1UNn3aj4jo-VGQ3vF8SuJefkSBdxqB7UXD6pS0RGCwMKbdrLUK4qGJaxrtl_dp9aqLUuaxWfFAOxQPqhdYu75cICfmb3KQmH5foXnraAGxaDiDSWPBai9JZ5jjFZx5Au3IC_jHxIAv1HZyVGozKQvbeNmQ-IS-okwOiFNTI-xrCxQQFTYwj3K4nke-wwRY"/>
+</div>
+</div>
+<!-- Search Filters -->
+<div class="flex gap-4">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-body-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none shadow-sm transition-shadow" placeholder="Role, Title, or Keyword" type="text"/>
+</div>
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">location_on</span>
+<input class="w-full pl-10 pr-4 py-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-body-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none shadow-sm transition-shadow" placeholder="Location" type="text"/>
+</div>
+<button class="px-6 py-3 bg-surface-container-low border border-outline-variant rounded-lg text-on-surface-variant font-label-md flex items-center gap-2 hover:bg-surface-container-high transition-colors shadow-sm">
+<span class="material-symbols-outlined">filter_list</span>
+                    Filters
+                </button>
+<button class="px-8 py-3 bg-primary text-on-primary rounded-lg font-label-md hover:bg-primary-container transition-colors shadow-sm">
+                    Search
+                </button>
+</div>
+</header>
+<!-- Split View: Job List & Detail -->
+<main class="flex-1 flex overflow-hidden">
+<!-- Left Column: Job List -->
+<div class="w-1/3 min-w-[350px] border-r border-outline-variant bg-surface overflow-y-auto custom-scroll p-4 flex flex-col gap-4">
+<div class="flex justify-between items-center mb-2 px-2">
+<span class="text-label-md font-label-md text-on-surface-variant">124 Jobs found</span>
+<select class="bg-transparent text-label-sm font-label-sm text-on-surface-variant border-none cursor-pointer outline-none focus:ring-0">
+<option>Best Match</option>
+<option>Most Recent</option>
+</select>
+</div>
+<!-- Job Card 1 (Active) -->
+<div class="bg-surface-container-lowest rounded-xl p-4 border-2 border-primary shadow-[0px_12px_24px_rgba(15,23,42,0.1)] cursor-pointer relative overflow-hidden">
+<div class="absolute top-0 right-0 bg-secondary text-on-secondary text-xs font-bold px-3 py-1 rounded-bl-lg">94% Match</div>
+<div class="flex gap-4 items-start">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center shrink-0">
+<img class="w-8 h-8 object-contain" data-alt="A clean, minimalist logo for a tech company, featuring a geometric blue shape on a white background, suitable for a job board company icon." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACNwBr2ETJGH5ONBWPrWyoSoOEPFjNJ5ilNRFu42cP9bRUIfhUf2YVN1iMnF6Z1Jqo--5PIqBOEMYKCPCYq46bLZz4CJHJBqM3xgYuSVgcxpCTdutt45XeLbeuOIJMb4k9wObyPSgUOA8ZzRBnZLoDV0n20vycaIm3stZHoqiSze0sqMRFdtzOG1qHPrNRYwFNM3dZRPQ5Ds0QBZvROaBS_qcQZthe45MMciHKApLNq63qDj8-nc2m"/>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-md text-body-lg font-bold text-on-surface leading-tight">AI Product Manager</h3>
+<p class="text-body-sm text-on-surface-variant mt-1">OpenAI • San Francisco, CA (Hybrid)</p>
+<div class="flex flex-wrap gap-2 mt-3">
+<span class="bg-primary-fixed text-on-primary-fixed px-2 py-1 rounded-full text-[10px] font-semibold">Product Strategy</span>
+<span class="bg-surface-container-high text-on-surface-variant px-2 py-1 rounded-full text-[10px] font-semibold">LLMs</span>
+<span class="bg-surface-container-high text-on-surface-variant px-2 py-1 rounded-full text-[10px] font-semibold">Python</span>
+</div>
+<div class="flex justify-between items-center mt-4">
+<span class="text-label-sm text-on-surface-variant">2 hours ago</span>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Job Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant shadow-sm hover:shadow-[0px_4px_12px_rgba(15,23,42,0.05)] cursor-pointer transition-all relative">
+<div class="absolute top-0 right-0 bg-secondary/10 text-secondary text-xs font-bold px-3 py-1 rounded-bl-lg rounded-tr-xl">88% Match</div>
+<div class="flex gap-4 items-start">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center shrink-0">
+<img class="w-8 h-8 object-contain" data-alt="A simple, flat design logo of a stylized green leaf on a white background, representing a sustainable tech startup in a job listing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1bMQjm-0kfksFJRXLo1gmr8F77TflSu-ZJXlSPTyQ1fHQQ1L1kZtSVbBu7q8jYTk2-G2z37KOhH9VW6OAfW1CK_BkEEb8Uw8KV6fd77MGV9mZd1laRm349IvKuPcHT-jSDqst-jjy1ywg9zeHIa1B1_10e9-5N1KJhpAVuxy6QKbiHI_yu9NK4Grfsz6R77nb-QOQEj-6qTFKZjv4uy6nvAQ5KkgzjhDbUrewqlexW7FmahFTtUXw"/>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-md text-body-lg font-bold text-on-surface leading-tight">Senior Technical Product Manager</h3>
+<p class="text-body-sm text-on-surface-variant mt-1">Anthropic • Remote</p>
+<div class="flex flex-wrap gap-2 mt-3">
+<span class="bg-surface-container-high text-on-surface-variant px-2 py-1 rounded-full text-[10px] font-semibold">Machine Learning</span>
+<span class="bg-surface-container-high text-on-surface-variant px-2 py-1 rounded-full text-[10px] font-semibold">Agile</span>
+</div>
+<div class="flex justify-between items-center mt-4">
+<span class="text-label-sm text-on-surface-variant">1 day ago</span>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">bookmark_border</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Job Detail -->
+<div class="flex-1 bg-surface-container-lowest overflow-y-auto custom-scroll relative">
+<div class="max-w-3xl mx-auto p-margin-desktop">
+<!-- Detail Header -->
+<div class="flex items-start justify-between pb-6 border-b border-outline-variant mb-6">
+<div class="flex gap-6 items-center">
+<div class="w-20 h-20 rounded-xl bg-surface-container-high border border-outline-variant flex items-center justify-center shrink-0 p-2">
+<img class="w-full h-full object-contain" data-alt="A large, high-resolution company logo, minimalist geometric design in blue and dark gray on white, suitable for a detailed job description header." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDY9aWUMxCTWvnv9860Gtgdu725NKGvzjF1MNOrEZMS3kcLnF7ln9DAqKzYy8Jr1v88wEVaQouiHxoD84dKD6ObbBq-GutnjyblCmHtaGUk4ZtEiD3Y3BRAi96iBiSxiQUHpSF9iC2AczGhJRJh3HWW1jLTQPfABFeyrQWPiWOF4GYzl791huU_G9iGcsiUAPFKFdyGZCXcoEzDVoA-leUMaxOlEY48saxA-jvRjt8vQylsgSQrRtsy"/>
+</div>
+<div>
+<h1 class="text-headline-lg font-headline-lg font-bold text-on-surface mb-2">AI Product Manager</h1>
+<div class="flex items-center gap-4 text-on-surface-variant text-body-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">business</span> OpenAI</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">location_on</span> San Francisco, CA</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">work</span> Full-time</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">attach_money</span> $180k - $250k</span>
+</div>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="w-12 h-12 rounded-lg border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">share</span>
+</button>
+<button class="px-6 py-3 bg-primary text-on-primary rounded-lg font-label-md hover:bg-primary-container transition-colors shadow-sm flex items-center gap-2">
+                                Apply Now
+                                <span class="material-symbols-outlined text-sm">open_in_new</span>
+</button>
+</div>
+</div>
+<!-- AI Insights Banner -->
+<div class="bg-secondary-container/20 border border-secondary/30 rounded-xl p-6 mb-8 relative overflow-hidden">
+<!-- Subtle background decoration -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-secondary">auto_awesome</span>
+<h3 class="text-body-lg font-headline-md font-bold text-on-secondary-fixed">Why you're a 94% match</h3>
+</div>
+<ul class="space-y-3">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-sm mt-1">check_circle</span>
+<p class="text-body-sm text-on-surface"><strong>Strong background in NLP:</strong> Your experience at TechCorp deploying LLM features aligns perfectly with their requirement for "hands-on experience with generative models."</p>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-sm mt-1">check_circle</span>
+<p class="text-body-sm text-on-surface"><strong>Product Strategy:</strong> You have 4 years of PM experience, meeting their 3+ years requirement, specifically in B2B SaaS.</p>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary-container text-sm mt-1">info</span>
+<p class="text-body-sm text-on-surface"><strong>Skill gap to highlight:</strong> They emphasize Python proficiency. While you have basic scripting experience, emphasize your ability to collaborate closely with engineering teams in your cover letter.</p>
+</li>
+</ul>
+</div>
+<!-- Job Description Content -->
+<div class="prose max-w-none text-on-surface-variant space-y-6 text-body-md">
+<div>
+<h3 class="text-body-lg font-headline-md font-bold text-on-surface mb-2">About the Role</h3>
+<p>We are seeking a highly motivated and experienced AI Product Manager to lead the development of our next-generation generative AI products. In this role, you will bridge the gap between cutting-edge AI research and practical user needs, defining product strategy, and driving execution.</p>
+</div>
+<div>
+<h3 class="text-body-lg font-headline-md font-bold text-on-surface mb-2">Responsibilities</h3>
+<ul class="list-disc pl-5 space-y-2">
+<li>Define and execute the product roadmap for our core AI APIs.</li>
+<li>Collaborate deeply with world-class research scientists and engineers to translate breakthroughs into product features.</li>
+<li>Conduct user research and market analysis to identify new opportunities in the AI landscape.</li>
+<li>Define key metrics to measure product success and iterate based on data.</li>
+</ul>
+</div>
+<div>
+<h3 class="text-body-lg font-headline-md font-bold text-on-surface mb-2">Requirements</h3>
+<ul class="list-disc pl-5 space-y-2">
+<li>3+ years of experience as a Product Manager, preferably in AI/ML or technical infrastructure products.</li>
+<li>Strong technical background; ability to understand complex ML concepts and architecture.</li>
+<li>Excellent communication skills, with the ability to articulate complex technical ideas to non-technical stakeholders.</li>
+<li>Familiarity with Python and data analysis tools is a strong plus.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

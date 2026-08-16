@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CareerAI - Resume Builder</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            font-feature-settings: 'liga';
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#b8c4ff",
+                        "on-background": "#191c1e",
+                        "surface-container-high": "#e6e8ea",
+                        "primary-fixed": "#dde1ff",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-container": "#eceef0",
+                        "on-surface-variant": "#444653",
+                        "inverse-on-surface": "#eff1f3",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "surface-dim": "#d8dadc",
+                        "tertiary-container": "#872d00",
+                        "on-primary-fixed": "#001453",
+                        "outline": "#757684",
+                        "inverse-surface": "#2d3133",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#00288e",
+                        "surface-bright": "#f7f9fb",
+                        "surface-container-low": "#f2f4f6",
+                        "on-secondary-container": "#006f66",
+                        "secondary-container": "#86f2e4",
+                        "on-secondary-fixed": "#00201d",
+                        "on-tertiary-fixed": "#380d00",
+                        "on-tertiary-fixed-variant": "#802a00",
+                        "on-secondary-fixed-variant": "#005049",
+                        "tertiary-fixed": "#ffdbce",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "secondary-fixed-dim": "#6bd8cb",
+                        "surface-tint": "#3755c3",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#611e00",
+                        "error-container": "#ffdad6",
+                        "secondary": "#006a61",
+                        "on-primary": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "primary-fixed-dim": "#b8c4ff",
+                        "background": "#f7f9fb",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#ffa583",
+                        "primary-container": "#1e40af",
+                        "secondary-fixed": "#89f5e7",
+                        "on-primary-fixed-variant": "#173bab",
+                        "on-primary-container": "#a8b8ff",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e0e3e5",
+                        "outline-variant": "#c4c5d5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sidebar-width": "260px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "margin-desktop": "32px",
+                        "base": "8px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface flex h-screen overflow-hidden font-body-md text-body-md">
+<!-- SideNavBar Shared Component -->
+<nav class="bg-surface-container-lowest w-[260px] h-screen fixed left-0 top-0 border-r border-outline-variant shadow-sm flex flex-col h-full py-base z-20 hidden md:flex">
+<!-- Header -->
+<div class="px-6 py-6 border-b border-outline-variant/50 mb-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-DEFAULT bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-body-md">robot_2</span>
+</div>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-primary tracking-tight leading-none">CareerAI</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">AI Career Copilot</p>
+</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 overflow-y-auto">
+<ul class="flex flex-col gap-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-primary font-bold border-l-4 border-primary bg-primary-fixed duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined icon-fill">description</span>
+<span class="font-label-md text-label-md">Resume Builder</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">forum</span>
+<span class="font-label-md text-label-md">Interview Prep</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-md text-label-md">Job Search</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</li>
+</ul>
+</div>
+<!-- Footer / CTA -->
+<div class="p-4 mt-auto border-t border-outline-variant/50">
+<button class="w-full bg-secondary-container text-on-secondary-container hover:bg-secondary/20 transition-colors py-2 rounded-lg font-label-md text-label-md mb-4 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">workspace_premium</span>
+                Upgrade to Pro
+            </button>
+<ul class="flex flex-col gap-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">help_outline</span>
+<span class="font-label-sm text-label-sm">Help</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<main class="ml-[260px] flex-1 flex flex-col h-screen overflow-hidden">
+<!-- TopNavBar Shared Component -->
+<header class="bg-surface h-16 fixed top-0 right-0 left-[260px] border-b border-outline-variant flex justify-between items-center px-margin-desktop w-[calc(100%-260px)] z-10">
+<div class="flex-1 flex items-center">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-full text-body-sm font-body-sm focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-shadow" placeholder="Search templates, jobs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-all cursor-pointer active:opacity-80 p-2 rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-all cursor-pointer active:opacity-80 p-2 rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant cursor-pointer ml-2">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="A professional headshot of a person looking confident, used as a user profile avatar placeholder in a high-end UI design, well-lit studio lighting, neutral background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBblUl8O4EE-yME0FyGv4UD8VWYwEqbiC91MQNe_G0fwJklt0XAeFIn876JKB5XBZo5Cl_kVfDZk5de1yO2yeWjF-3GAnsKfuLQSHQjFQtCoBq9bZFX11y-AXQczrmVOS2ovfgfVt8MMX3wW8W1lzzWlYvFpAaby_NHMDq-4XYMkz9dSgS_QD8FVvsXX4oP09b0Nh0IBTlFBih1GNCCGmZjEs9AmWcIh9sbXP9mpqn_0jAIO1fjotRI"/>
+</div>
+</div>
+</header>
+<!-- Content Area below TopNav -->
+<div class="pt-16 flex-1 flex flex-col h-full bg-surface-container-lowest">
+<!-- Resume Action Toolbar (Top Bar within content area) -->
+<div class="px-margin-desktop py-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-lowest shrink-0">
+<!-- Template Switcher -->
+<div class="flex items-center gap-4">
+<span class="font-label-md text-label-md text-on-surface-variant">Templates:</span>
+<div class="flex gap-2">
+<!-- Active Template Thumbnail -->
+<button class="w-8 h-10 border-2 border-primary rounded-DEFAULT bg-surface-container-low flex flex-col p-1 gap-0.5 cursor-pointer hover:bg-surface-container transition-colors">
+<div class="h-1 bg-outline-variant/30 w-3/4 rounded-sm"></div>
+<div class="h-0.5 bg-outline-variant/20 w-full rounded-sm"></div>
+<div class="h-0.5 bg-outline-variant/20 w-5/6 rounded-sm"></div>
+<div class="mt-1 h-0.5 bg-outline-variant/30 w-1/2 rounded-sm"></div>
+</button>
+<!-- Inactive Templates -->
+<button class="w-8 h-10 border border-outline-variant rounded-DEFAULT bg-surface-container-lowest flex flex-col p-1 gap-0.5 cursor-pointer hover:border-primary/50 transition-colors opacity-70">
+<div class="flex gap-1 w-full h-2 mb-0.5">
+<div class="h-full w-1/3 bg-outline-variant/30 rounded-sm"></div>
+<div class="h-full w-2/3 bg-outline-variant/20 rounded-sm"></div>
+</div>
+<div class="h-0.5 bg-outline-variant/20 w-full rounded-sm"></div>
+<div class="h-0.5 bg-outline-variant/20 w-full rounded-sm"></div>
+</button>
+<button class="w-8 h-10 border border-outline-variant rounded-DEFAULT bg-surface-container-lowest flex flex-col p-1 gap-0.5 cursor-pointer hover:border-primary/50 transition-colors opacity-70 items-center">
+<div class="h-2 bg-outline-variant/30 w-1/2 rounded-sm mb-0.5"></div>
+<div class="h-0.5 bg-outline-variant/20 w-full rounded-sm"></div>
+<div class="h-0.5 bg-outline-variant/20 w-5/6 rounded-sm"></div>
+</button>
+</div>
+</div>
+<!-- ATS Widget & Export -->
+<div class="flex items-center gap-6">
+<!-- ATS Score Widget -->
+<div class="flex items-center gap-3 bg-surface border border-outline-variant rounded-lg px-4 py-2">
+<div class="relative w-8 h-8 flex items-center justify-center">
+<!-- Circular Progress fake -->
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-variant stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-width="3"></path>
+<path class="text-secondary stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="72, 100" stroke-width="3"></path>
+</svg>
+<span class="absolute text-[10px] font-bold text-on-surface">72%</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-[10px]">ATS Match</span>
+<span class="font-label-md text-label-md text-on-surface">Senior AI Research</span>
+</div>
+</div>
+<!-- Primary Action -->
+<button class="bg-primary hover:bg-primary/90 text-on-primary font-label-md text-label-md px-6 py-2.5 rounded-lg flex items-center gap-2 shadow-sm transition-colors">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+                        Export PDF
+                    </button>
+</div>
+</div>
+<!-- Split Pane View -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Left Panel (Editor) -->
+<div class="w-1/2 border-r border-outline-variant overflow-y-auto bg-surface-container-lowest custom-scrollbar">
+<div class="p-margin-desktop max-w-2xl mx-auto flex flex-col gap-8">
+<!-- AI Suggestion Callout -->
+<div class="bg-secondary-container/30 border border-secondary/30 rounded-xl p-5 flex gap-4 items-start shadow-sm">
+<div class="bg-secondary text-on-secondary rounded-full p-1.5 shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px] icon-fill">lightbulb</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-secondary-fixed font-bold mb-1">AI Match Suggestion</h4>
+<p class="font-body-sm text-body-sm text-on-secondary-fixed-variant leading-relaxed">
+                                    The target role emphasizes <strong>"Natural Language Processing"</strong>. We recommend quantifying your achievements in the <em>Machine Learning Engineer</em> role to highlight NLP scale and model efficiency.
+                                </p>
+</div>
+</div>
+<!-- Form Sections -->
+<!-- Personal Info -->
+<section>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">person</span>
+                                Personal Information
+                            </h2>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant">First Name</label>
+<input class="border border-outline-variant rounded-lg p-2.5 focus:ring-2 focus:ring-primary focus:border-primary outline-none font-body-md bg-surface-container-lowest" type="text" value="Jane"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Last Name</label>
+<input class="border border-outline-variant rounded-lg p-2.5 focus:ring-2 focus:ring-primary focus:border-primary outline-none font-body-md bg-surface-container-lowest" type="text" value="Doe"/>
+</div>
+<div class="flex flex-col gap-1 col-span-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Professional Summary</label>
+<textarea class="border border-outline-variant rounded-lg p-2.5 focus:ring-2 focus:ring-primary focus:border-primary outline-none font-body-md bg-surface-container-lowest resize-none" rows="3">AI Researcher with 5+ years building scalable machine learning pipelines and deploying large language models...</textarea>
+</div>
+</div>
+</section>
+<hr class="border-outline-variant/50"/>
+<!-- Experience -->
+<section>
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">work</span>
+                                    Experience
+                                </h2>
+<button class="text-primary font-label-md text-label-md hover:underline flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">add</span> Add Role
+                                </button>
+</div>
+<!-- Experience Item 1 -->
+<div class="bg-surface rounded-xl p-5 border border-outline-variant relative group">
+<!-- Drag Handle Placeholder -->
+<div class="absolute left-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 cursor-grab text-outline-variant">
+<span class="material-symbols-outlined">drag_indicator</span>
+</div>
+<div class="grid grid-cols-2 gap-4 ml-4">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Job Title</label>
+<input class="border border-outline-variant rounded-lg p-2 focus:ring-2 focus:ring-primary outline-none font-body-sm bg-surface-container-lowest" type="text" value="Machine Learning Engineer"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Company</label>
+<input class="border border-outline-variant rounded-lg p-2 focus:ring-2 focus:ring-primary outline-none font-body-sm bg-surface-container-lowest" type="text" value="TechNova Solutions"/>
+</div>
+<div class="flex flex-col gap-1 col-span-2 relative">
+<div class="flex justify-between items-end mb-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Responsibilities & Achievements</label>
+<!-- AI Spark Button inside field header area -->
+<button class="bg-secondary-container text-on-secondary-container hover:bg-secondary/20 border border-secondary/30 rounded-full px-3 py-1 flex items-center gap-1.5 transition-colors shadow-sm ml-auto">
+<span class="material-symbols-outlined text-[16px] text-secondary">auto_awesome</span>
+<span class="font-label-sm text-label-sm font-bold text-secondary">Improve with AI</span>
+</button>
+</div>
+<textarea class="border border-outline-variant rounded-lg p-3 focus:ring-2 focus:ring-primary outline-none font-body-sm bg-surface-container-lowest resize-y leading-relaxed" rows="4">- Developed and deployed NLP models improving data extraction accuracy by 25%.
+- Optimized training pipelines reducing model convergence time by 40%.
+- Mentored junior engineers on best practices in model evaluation.
+                                        </textarea>
+</div>
+</div>
+</div>
+</section>
+<hr class="border-outline-variant/50"/>
+<!-- Education & Skills Placeholder to show scroll -->
+<section class="opacity-70 grayscale">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">school</span>
+                                Education & Skills
+                            </h2>
+<div class="h-32 border-2 border-dashed border-outline-variant rounded-xl flex items-center justify-center text-on-surface-variant font-body-sm">
+                                Remaining sections...
+                            </div>
+</section>
+</div>
+</div>
+<!-- Right Panel (Preview) -->
+<div class="flex-1 bg-surface-container-low overflow-y-auto p-8 flex justify-center items-start custom-scrollbar">
+<!-- The "Paper" -->
+<div class="bg-surface-container-lowest shadow-md rounded-sm w-full max-w-[850px] min-h-[1100px] border border-outline-variant/30 p-12 transition-all duration-300 transform origin-top shrink-0">
+<!-- Resume Header -->
+<header class="text-center mb-8 border-b-2 border-on-surface pb-6">
+<h1 class="text-headline-xl font-headline-xl text-on-surface uppercase tracking-tight">Jane Doe</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 tracking-widest uppercase text-sm">
+                                j.doe@example.com  •  (555) 123-4567  •  San Francisco, CA
+                            </p>
+</header>
+<!-- Resume Summary -->
+<section class="mb-8">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed text-justify">
+                                AI Researcher with 5+ years building scalable machine learning pipelines and deploying large language models. Passionate about natural language processing and translating complex mathematical models into production-ready software solutions that drive business efficiency.
+                            </p>
+</section>
+<!-- Resume Experience -->
+<section class="mb-8">
+<h2 class="font-headline-md text-headline-md text-on-surface border-b border-outline-variant pb-2 mb-4 uppercase tracking-wider text-lg">Experience</h2>
+<div class="mb-6">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="font-label-md text-label-md text-on-surface font-bold text-base">Machine Learning Engineer</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Jan 2021 – Present</span>
+</div>
+<div class="font-body-md text-body-md text-primary italic mb-2">TechNova Solutions</div>
+<ul class="list-disc list-outside ml-5 space-y-1.5 font-body-sm text-body-sm text-on-surface leading-relaxed">
+<li>Developed and deployed NLP models improving data extraction accuracy by 25%.</li>
+<li>Optimized training pipelines reducing model convergence time by 40% utilizing distributed computing.</li>
+<li>Mentored junior engineers on best practices in model evaluation and production deployment.</li>
+</ul>
+</div>
+<div class="mb-6">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="font-label-md text-label-md text-on-surface font-bold text-base">Data Scientist</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Jun 2018 – Dec 2020</span>
+</div>
+<div class="font-body-md text-body-md text-primary italic mb-2">DataMetrics Inc.</div>
+<ul class="list-disc list-outside ml-5 space-y-1.5 font-body-sm text-body-sm text-on-surface leading-relaxed">
+<li>Engineered predictive models identifying customer churn with 88% precision.</li>
+<li>Collaborated with product teams to integrate AI-driven recommendations into main platform.</li>
+</ul>
+</div>
+</section>
+<!-- Resume Education -->
+<section>
+<h2 class="font-headline-md text-headline-md text-on-surface border-b border-outline-variant pb-2 mb-4 uppercase tracking-wider text-lg">Education</h2>
+<div class="flex justify-between items-baseline">
+<div>
+<h3 class="font-label-md text-label-md text-on-surface font-bold text-base">M.S. in Computer Science</h3>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Stanford University</div>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Graduated 2018</span>
+</div>
+</section>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Custom Scrollbar styles to keep minimal aesthetic -->
+<style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #d8dadc; /* surface-dim */
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background-color: #c4c5d5; /* outline-variant */
+        }
+    </style>
+</body></html>

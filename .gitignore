@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+venv/
+env/
+ENV/
+
+# Production builds
+dist/
+build/
+*.egg-info/
+
+# Environment Variables & Secrets
+.env
+*.env.local
+*.env.production
+
+# Python Cache & Bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+
+# IDE & OS Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Scratch & Temporary Logs
+scratch/
+*.log
+users_db.json
